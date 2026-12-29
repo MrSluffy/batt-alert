@@ -1,0 +1,67 @@
+name: Bug report
+description: Something isn't working as expected
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting! Please check the troubleshooting table in the README first.
+        **Security problems:** don't open an issue; see SECURITY.md.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you expect, and what happened instead?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Plug in phone A
+        2. Phone B is locked
+        3. ...
+    validations:
+      required: true
+  - type: textarea
+    id: phones
+    attributes:
+      label: Phones
+      description: Model and Android version of each phone involved, and which one was charging / on hand.
+      placeholder: |
+        Phone A (charging): Pixel 8, Android 15
+        Phone B (on hand): Galaxy S24, Android 15
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: BattAlert version
+      description: Settings → About → Version
+    validations:
+      required: true
+  - type: dropdown
+    id: network
+    attributes:
+      label: Network
+      options:
+        - Home Wi-Fi
+        - Phone hotspot
+        - Guest or public Wi-Fi
+        - Other
+    validations:
+      required: true
+  - type: checkboxes
+    id: settings
+    attributes:
+      label: Settings on the affected phones
+      options:
+        - label: Background connection is on
+        - label: Battery usage is set to Unrestricted
+        - label: Notifications are allowed
+  - type: textarea
+    id: extra
+    attributes:
+      label: Screenshots or logs
+      description: A screenshot of the activity list on each phone helps.

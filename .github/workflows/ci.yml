@@ -1,0 +1,196 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# A new push to the same PR or branch cancels the run it replaces.
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  # Plain logs in CI; the daemon gives nothing on single-use runners.
+  GRADLE_OPTS: -Dorg.gradle.daemon=false
+
+jobs:
+  # The only job that runs Gradle. It builds everything once; the emulator jobs reuse its APKs.
+  build:
+    name: Format, lint, unit tests, build
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: read
+      checks: write # test result annotations
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Make Gradle wrapper executable
+        run: chmod +x gradlew
+
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: 21
+
+      # Caches Gradle dependencies, wrapper and build cache.
+      - uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
+        with:
+          validate-wrappers: true
+          # Only main writes the cache, so PRs (including forks) cannot poison it.
+          cache-read-only: ${{ github.ref != 'refs/heads/main' }}
+          # Lets the configuration cache be saved and reused too. Without the secret it is skipped.
+          cache-encryption-key: ${{ secrets.GRADLE_ENCRYPTION_KEY }}
+
+      # One Gradle invocation: configured once, and --continue reports every failing check.
+      - name: Check and build
+        run: >-
+          ./gradlew --continue
+          spotlessCheck
+          :app:licenseeDebug :app:licenseeRelease
+          :app:lintDebug
+          :app:testDebugUnitTest
+          :app:assembleDebug :app:assembleRelease
+          :app:assembleDebugAndroidTest
+
+      - name: Publish unit test results
+        if: ${{ !cancelled() }}
+        uses: mikepenz/action-junit-report@a16be3a69023e9bd7e748ede768b3282ea7b30ce # v6.7.1
+        with:
+          report_paths: app/build/test-results/testDebugUnitTest/*.xml
+          check_name: Unit test results
+          # Fork PRs get a read-only token; annotate the run instead of creating a check.
+          annotate_only: ${{ github.event.pull_request.head.repo.fork == true }}
+
+      - name: Upload reports
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: reports
+          path: |
+            app/build/reports/
+            app/build/test-results/
+          retention-days: 14
+
+      - name: Upload dev APK
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: battalert-dev-apk
+          path: app/build/outputs/apk/debug/*.apk
+          retention-days: 14
+
+      # The app and test APKs, for the emulator jobs.
+      - name: Upload test APKs
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: test-apks
+          path: |
+            app/build/outputs/apk/debug/app-debug.apk
+            app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
+          retention-days: 1
+          if-no-files-found: error
+
+  instrumented:
+    name: Instrumented tests (emulator, API ${{ matrix.api }})
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - api: 29 # minSdk
+            target: default
+          - api: 35
+            target: google_apis
+    env:
+      # The dev build's application ID plus ".test".
+      TEST_RUNNER: dev.battalert.mrsluffy.dev.test/androidx.test.runner.AndroidJUnitRunner
+      # Change "v1" to throw away the cached emulator and build a fresh one.
+      EMULATOR_CACHE_KEY: emulator-${{ matrix.api }}-${{ matrix.target }}-x86_64-pixel_6-2G-v1
+      EMULATOR_CACHE_PATHS: |
+        ~/.android/avd/*
+        ~/.android/adb*
+        /usr/local/lib/android/sdk/system-images/android-${{ matrix.api }}/${{ matrix.target }}/x86_64
+    steps:
+      - name: Download test APKs
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: test-apks
+          path: apks
+
+      # The runner has ~7 GB free; an API 35 AVD needs more. Drop toolchains this job never uses.
+      - name: Free disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/.ghcup /opt/ghc /opt/hostedtoolcache/CodeQL /usr/local/share/boost
+          df -h /
+
+      - name: Enable KVM for the emulator
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      # The system image plus a booted AVD snapshot, so later runs skip the download and the cold boot.
+      # Saved only from main (like the Gradle cache); PRs and other branches restore main's copy.
+      - name: Restore emulator cache
+        id: avd-cache
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ env.EMULATOR_CACHE_PATHS }}
+          key: ${{ env.EMULATOR_CACHE_KEY }}
+
+      - name: Create AVD and snapshot it
+        if: steps.avd-cache.outputs.cache-hit != 'true'
+        uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2.38.0
+        with:
+          api-level: ${{ matrix.api }}
+          target: ${{ matrix.target }}
+          arch: x86_64
+          profile: pixel_6
+          disk-size: 2G
+          force-avd-creation: false
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-metrics -camera-back none
+          disable-animations: false
+          script: echo "AVD snapshot created."
+
+      - name: Save emulator cache
+        if: steps.avd-cache.outputs.cache-hit != 'true' && github.ref == 'refs/heads/main'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ env.EMULATOR_CACHE_PATHS }}
+          key: ${{ env.EMULATOR_CACHE_KEY }}
+
+      # The script runs line by line. Logcat is saved before the pass check so it exists on failure.
+      - name: Run instrumented tests
+        uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2.38.0
+        with:
+          api-level: ${{ matrix.api }}
+          target: ${{ matrix.target }}
+          arch: x86_64
+          profile: pixel_6
+          disk-size: 2G
+          force-avd-creation: false
+          emulator-options: -no-snapshot-save -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-metrics -camera-back none
+          disable-animations: true
+          script: |
+            mkdir -p results
+            adb install -r -t -g apks/debug/app-debug.apk
+            adb install -r -t -g apks/androidTest/debug/app-debug-androidTest.apk
+            adb logcat -c
+            adb shell am instrument -w "$TEST_RUNNER" | tee results/instrumentation.txt
+            adb logcat -d > results/logcat.txt
+            grep -q '^OK (' results/instrumentation.txt
+
+      - name: Upload results
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: instrumented-results-api-${{ matrix.api }}
+          path: results/
+          retention-days: 14

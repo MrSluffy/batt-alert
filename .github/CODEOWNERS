@@ -1,0 +1,7 @@
+# Reviewers requested automatically for every pull request.
+* @MrSluffy
+
+# Signing, release and CI changes need the owner's review.
+/.github/ @MrSluffy
+/app/build.gradle.kts @MrSluffy
+/app/proguard-rules.pro @MrSluffy

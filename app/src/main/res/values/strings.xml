@@ -1,0 +1,231 @@
+<resources>
+    <string name="app_name">BattAlert</string>
+    <string name="dashboard_title">BattAlert</string>
+    <string name="settings_title">Settings</string>
+    <string name="action_settings">Settings</string>
+    <string name="action_back">Back</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_save">Save</string>
+    <string name="action_remove">Remove</string>
+    <string name="action_retry">Try again</string>
+    <string name="action_grant">Allow</string>
+    <string name="action_open_settings">Open settings</string>
+    <string name="action_done">Done</string>
+    <string name="this_device">This phone</string>
+    <string name="battery_unknown">Battery unavailable</string>
+    <string name="charging">Charging</string>
+    <string name="not_charging">Not charging</string>
+    <string name="plugged_not_charging">Plugged in, not charging</string>
+    <string name="battery_percent">%1$d%%</string>
+    <string name="cd_battery">Battery %1$d percent</string>
+    <string name="cd_battery_charging">Battery %1$d percent, charging</string>
+    <string name="never">Never</string>
+    <string name="just_now">just now</string>
+    <string name="stale_suffix">Last known · %1$s</string>
+    <string name="updated_suffix">Updated %1$s</string>
+
+    <string name="conn_connected">Connected</string>
+    <string name="conn_connecting">Connecting</string>
+    <string name="conn_disconnected">Not reachable</string>
+    <string name="conn_offline">No local network</string>
+    <string name="conn_permission">Permission needed</string>
+    <string name="check_connection">Check connection</string>
+    <string name="checking_connection">Checking…</string>
+    <string name="check_reachable">Connected. Battery status refreshed.</string>
+    <string name="check_unreachable">Could not reach %1$s. Make sure it is on the same Wi-Fi or hotspot, BattAlert\'s background connection is on there, and its battery usage isn\'t restricted.</string>
+    <string name="check_no_network">This phone is not on Wi-Fi or a hotspot.</string>
+    <string name="check_permission">Allow local network access first.</string>
+    <string name="check_not_paired">This phone is no longer paired.</string>
+    <string name="refresh_cd">Refresh connections</string>
+
+    <!-- Dashboard -->
+    <string name="dashboard_alerts_go_to">Alerts go to</string>
+    <string name="dashboard_change_active">Change</string>
+    <string name="dashboard_your_phones">Your phones</string>
+    <string name="dashboard_recent_activity">Recent activity</string>
+    <string name="dashboard_see_all">See all</string>
+    <string name="dashboard_no_activity">No charging activity yet. Plug in one of your phones to see it here.</string>
+    <string name="dashboard_pair_title">Pair your other phones</string>
+    <string name="dashboard_pair_text">Install BattAlert on each phone, join the same Wi-Fi or hotspot, then scan a code to pair them. No internet or account needed.</string>
+    <string name="badge_active">On hand</string>
+    <string name="quick_add_device">Add phone</string>
+    <string name="action_use_this_phone">Use this phone</string>
+    <string name="pending_deliveries">%1$d alert(s) waiting to be delivered</string>
+
+    <string name="setup_title">Finish setup</string>
+    <string name="setup_notifications">Allow notifications so this phone can show charging alerts.</string>
+    <string name="setup_channels_blocked">Charging alert notifications are turned off in system settings.</string>
+    <string name="setup_local_network">Allow local network access so your phones can talk to each other.</string>
+    <string name="setup_service">Background connection is off. Alerts from other phones only arrive while BattAlert is open.</string>
+    <string name="action_turn_on">Turn on</string>
+
+    <!-- Active device -->
+    <string name="active_sheet_title">Which phone are you using?</string>
+    <string name="active_sheet_text">Routine charging alerts go to this phone only. You can change it from any paired phone.</string>
+
+    <!-- Device details -->
+    <string name="details_model">Model</string>
+    <string name="details_android">Android version</string>
+    <string name="details_last_seen">Last seen</string>
+    <string name="details_last_battery">Last battery update</string>
+    <string name="details_make_active">Use as on-hand phone</string>
+    <string name="details_is_active">This is the on-hand phone</string>
+    <string name="details_alerts">Alerts about this phone</string>
+    <string name="details_alert_started">Charging started</string>
+    <string name="details_alert_threshold">Charge threshold reached</string>
+    <string name="details_alert_stopped">Charger disconnected</string>
+    <string name="details_threshold">Threshold</string>
+    <string name="details_threshold_default">Default (%1$d%%)</string>
+    <string name="details_sound">Sound</string>
+    <string name="details_vibration">Vibration</string>
+    <string name="details_history">Charging history</string>
+    <string name="details_no_history">No events recorded for this phone yet.</string>
+    <string name="details_rename">Rename</string>
+    <string name="details_rename_title">Rename phone</string>
+    <string name="details_name_label">Name</string>
+    <string name="details_remove">Unpair this phone</string>
+    <string name="details_leave">Leave group on this phone</string>
+    <string name="details_remove_title">Unpair %1$s?</string>
+    <string name="details_remove_text">It will be removed from every paired phone and stop sending and receiving alerts. You can pair it again later.</string>
+    <string name="details_leave_title">Leave the group?</string>
+    <string name="details_leave_text">This phone will forget all paired phones, and they will forget it.</string>
+    <string name="details_not_found">This phone is no longer paired.</string>
+
+    <!-- Pairing -->
+    <string name="pairing_title">Add a phone</string>
+    <string name="pairing_tab_show">Show code</string>
+    <string name="pairing_tab_scan">Scan code</string>
+    <string name="pairing_show_text">On the other phone, open BattAlert, tap Add phone, then Scan code and point it at this code.</string>
+    <string name="pairing_expires">Code expires in %1$s</string>
+    <string name="pairing_new_code">New code</string>
+    <string name="pairing_qr_cd">Pairing code</string>
+    <string name="pairing_scan_text">Point the camera at the code shown on your other phone. Both phones must be on the same Wi-Fi network or hotspot.</string>
+    <string name="pairing_camera_needed">Camera access is needed to scan the pairing code. The camera is used only on this screen and nothing is recorded.</string>
+    <string name="pairing_connecting">Pairing…</string>
+    <string name="pairing_success">Paired with %1$s</string>
+    <string name="pairing_unavailable_permission">Allow local network access to pair.</string>
+    <string name="pairing_unavailable_network">Connect to Wi-Fi or turn on a hotspot to pair.</string>
+    <string name="pairing_unavailable_service">Turn on the background connection in Settings to show a pairing code.</string>
+    <string name="pairing_unavailable_server">The local connection could not be started. Try again.</string>
+    <string name="pairing_error_invalid">That is not a BattAlert pairing code.</string>
+    <string name="pairing_error_own">That is this phone\'s own code.</string>
+    <string name="pairing_error_expired">The code expired. Show a new code on the other phone.</string>
+    <string name="pairing_error_permission">Allow local network access to pair.</string>
+    <string name="pairing_error_unreachable">Could not reach the other phone. Make sure both phones are on the same network and the router allows devices to see each other.</string>
+    <string name="pairing_error_rejected">The other phone declined. Show a new code and try again.</string>
+    <string name="pairing_error_identity">The other phone could not be verified. Pairing was stopped.</string>
+
+    <!-- Activity -->
+    <string name="activity_title">Charging activity</string>
+    <string name="event_started">Started charging at %1$s</string>
+    <string name="event_threshold">Reached %1$s</string>
+    <string name="event_full">Fully charged</string>
+    <string name="event_stopped">Unplugged at %1$s</string>
+    <string name="delivery_shown_here">Alerted on this phone</string>
+    <string name="delivery_delivered_to">Alerted on %1$s</string>
+    <string name="delivery_pending_to">Waiting for %1$s</string>
+    <string name="delivery_failed_to">Could not reach %1$s</string>
+    <string name="delivery_fallback">Fallback to %1$s</string>
+    <string name="delivery_history_only">Recorded</string>
+    <string name="delivery_suppressed">Not alerted (%1$s)</string>
+    <string name="reason_expired">too old</string>
+    <string name="reason_settings">turned off</string>
+    <string name="reason_permission">notifications blocked</string>
+
+    <!-- Settings -->
+    <string name="settings_section_alerts">Alerts</string>
+    <string name="settings_default_threshold">Default charge threshold</string>
+    <string name="settings_default_threshold_desc">Applies to every phone unless it has its own threshold.</string>
+    <string name="settings_fallback">Fallback alerts</string>
+    <string name="settings_fallback_desc">If the on-hand phone cannot be reached or cannot show the alert, notify your other phones instead.</string>
+    <string name="settings_fallback_delay">Wait before fallback</string>
+    <string name="settings_minutes">%1$d min</string>
+    <string name="settings_section_background">Background</string>
+    <string name="settings_service">Background connection</string>
+    <string name="settings_service_desc">Keeps a small local connection open so this phone can detect thresholds and receive alerts while locked. Uses no internet.</string>
+    <string name="settings_battery_opt">Battery optimization</string>
+    <string name="settings_battery_opt_ok">BattAlert is not restricted.</string>
+    <string name="settings_battery_opt_restricted">Some phones stop background apps aggressively. If alerts arrive late, set BattAlert to Unrestricted in battery settings.</string>
+    <string name="settings_section_permissions">Permissions</string>
+    <string name="settings_perm_notifications">Notifications</string>
+    <string name="settings_perm_local_network">Local network</string>
+    <string name="settings_perm_granted">Allowed</string>
+    <string name="settings_perm_denied">Not allowed</string>
+    <string name="settings_perm_not_needed">Not needed on this Android version</string>
+    <string name="settings_section_appearance">Appearance</string>
+    <string name="settings_theme_system">System</string>
+    <string name="settings_theme_light">Light</string>
+    <string name="settings_theme_dark">Dark</string>
+    <string name="settings_dynamic_color">Dynamic color</string>
+    <string name="settings_theme">Theme</string>
+    <string name="settings_dynamic_color_desc">Use colors from your wallpaper.</string>
+    <string name="settings_privacy_title">Your data stays on your network</string>
+    <string name="settings_section_about_group">About</string>
+    <string name="settings_version">Version</string>
+    <string name="owner_name" translatable="false">John Andrew Camu</string>
+    <string name="owner_role">Product Owner</string>
+    <string name="owner_github">GitHub</string>
+    <string name="owner_github_handle" translatable="false">github.com/MrSluffy</string>
+    <string name="owner_website">Website</string>
+    <string name="owner_website_host" translatable="false">mrsluffy.is-pinoy.dev</string>
+    <string name="owner_section">Product owner</string>
+    <string name="owner_avatar_cd">John Andrew Camu\'s profile picture</string>
+    <string name="owner_links_caption">Links open in your browser.</string>
+
+    <!-- Licenses -->
+    <string name="app_license_title">App license</string>
+    <string name="app_license_name">Apache License 2.0</string>
+    <string name="app_license_copyright">Copyright 2026 John Andrew Camu</string>
+    <string name="licenses_title">Open source licenses</string>
+    <string name="licenses_settings_summary">Libraries BattAlert is built with</string>
+    <plurals name="licenses_summary_title">
+        <item quantity="one">Built with %1$d open source library</item>
+        <item quantity="other">Built with %1$d open source libraries</item>
+    </plurals>
+    <string name="licenses_summary_text">Tap a library to see its license and project page.</string>
+    <string name="licenses_filter_all">All · %1$d</string>
+    <string name="licenses_version">Version %1$s</string>
+    <plurals name="licenses_artifacts">
+        <item quantity="one">%1$d artifact</item>
+        <item quantity="other">Includes %1$d related artifacts</item>
+    </plurals>
+    <string name="licenses_license_header">License</string>
+    <string name="licenses_view_license">View license</string>
+    <string name="licenses_project_page">Project page</string>
+    <string name="licenses_empty">License information is not available in this build.</string>
+    <string name="settings_section_privacy">Privacy and devices</string>
+    <string name="settings_privacy_text">BattAlert has no account and no cloud. Battery status is shared only with phones you paired, encrypted over your local network. No data leaves your network.</string>
+    <string name="settings_forget_all">Leave group and forget all phones</string>
+    <string name="settings_section_about">How delivery works</string>
+    <string name="settings_about_text">Alerts travel directly between your phones over the same Wi-Fi or hotspot. They cannot be delivered when the phones are on different networks, when the router blocks devices from seeing each other, or when Android stops BattAlert. Undelivered alerts are kept and retried when the phones can reach each other again. BattAlert only notifies you; it cannot stop charging.</string>
+
+    <!-- Notification channels -->
+    <string name="channel_group_alerts">Charging alerts</string>
+    <string name="channel_alerts_desc">Charging started and battery threshold alerts from your paired phones.</string>
+    <string name="channel_alerts_sv">Alerts (sound and vibration)</string>
+    <string name="channel_alerts_s">Alerts (sound only)</string>
+    <string name="channel_alerts_v">Alerts (vibration only)</string>
+    <string name="channel_alerts_silent">Alerts (silent)</string>
+    <string name="channel_status">Device status</string>
+    <string name="channel_status_desc">Unplugged and connection status of your paired phones.</string>
+    <string name="channel_general">General updates</string>
+    <string name="channel_general_desc">Pairing results and app information.</string>
+    <string name="channel_service">Background connection</string>
+    <string name="channel_service_desc">Shown while BattAlert keeps a local connection to your other phones. You can hide this channel; monitoring keeps working.</string>
+
+    <!-- Alert notifications. BattAlert never controls charging; wording only suggests unplugging. -->
+    <string name="notif_started_title">Charging Started</string>
+    <string name="notif_started_text">Your %1$s has started charging. Current battery: %2$d%%.</string>
+    <string name="notif_started_text_unknown">Your %1$s has started charging.</string>
+    <string name="notif_full_title">Battery Fully Charged!</string>
+    <string name="notif_threshold_title">Battery at %1$d%%</string>
+    <string name="notif_threshold_text">Your %1$s has reached %2$d%%. You can unplug it now.</string>
+    <string name="notif_stopped_title">Charger disconnected</string>
+    <string name="notif_stopped_text">Your %1$s was unplugged at %2$d%%.</string>
+    <string name="notif_stopped_text_unknown">Your %1$s was unplugged.</string>
+    <string name="unknown_device">Paired phone</string>
+
+    <!-- Foreground service -->
+    <string name="service_title">Watching your phones</string>
+    <string name="service_text">Listening for charging alerts on your local network.</string>
+</resources>

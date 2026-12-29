@@ -1,0 +1,39 @@
+version: 2
+updates:
+  - package-ecosystem: gradle
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 10
+    commit-message:
+      prefix: deps
+    groups:
+      androidx:
+        patterns: ['androidx.*']
+      kotlin-and-tooling:
+        patterns:
+          - 'org.jetbrains.kotlin*'
+          - 'com.google.devtools.ksp*'
+          - 'com.android.*'
+          - 'com.google.dagger*'
+      testing:
+        patterns: ['junit*', 'app.cash.turbine*', 'org.jetbrains.kotlinx:kotlinx-coroutines-test']
+    ignore:
+      # Hilt 2.61 cannot read Kotlin 2.5 metadata. Remove once a newer Hilt supports it.
+      - dependency-name: 'org.jetbrains.kotlin*'
+        versions: ['>= 2.5.0']
+      # Compose rules 0.7.x require ktlint 2.x, which is not stable yet.
+      - dependency-name: 'io.nlopez.compose.rules:ktlint'
+        versions: ['>= 0.7.0']
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    commit-message:
+      prefix: ci
+    groups:
+      actions:
+        patterns: ['*']
