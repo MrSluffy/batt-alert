@@ -11,8 +11,13 @@ concurrency:
   group: ci-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
-permissions:
-  contents: read
+# Each job asks for what it needs; nothing by default.
+permissions: {}
+
+defaults:
+  run:
+    # -e -o pipefail: a failing command in a pipe fails the step.
+    shell: bash
 
 env:
   # Plain logs in CI; the daemon gives nothing on single-use runners.
@@ -29,6 +34,9 @@ jobs:
       checks: write # test result annotations
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # PR code runs in this job; don't leave the token in .git/config for it.
+          persist-credentials: false
 
       - name: Make Gradle wrapper executable
         run: chmod +x gradlew
@@ -42,8 +50,8 @@ jobs:
       - uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
         with:
           validate-wrappers: true
-          # Only main writes the cache, so PRs (including forks) cannot poison it.
-          cache-read-only: ${{ github.ref != 'refs/heads/main' }}
+          # Only pushes to main write the cache, so PRs (including forks) cannot poison it.
+          cache-read-only: ${{ github.event_name != 'push' || github.ref != 'refs/heads/main' }}
           # Lets the configuration cache be saved and reused too. Without the secret it is skipped.
           cache-encryption-key: ${{ secrets.GRADLE_ENCRYPTION_KEY }}
 
@@ -100,6 +108,8 @@ jobs:
     needs: build
     runs-on: ubuntu-latest
     timeout-minutes: 45
+    # Only installs and runs the APKs from the build job; needs no repo access.
+    permissions: {}
     strategy:
       fail-fast: false
       matrix:
@@ -160,7 +170,7 @@ jobs:
           script: echo "AVD snapshot created."
 
       - name: Save emulator cache
-        if: steps.avd-cache.outputs.cache-hit != 'true' && github.ref == 'refs/heads/main'
+        if: steps.avd-cache.outputs.cache-hit != 'true' && github.event_name == 'push' && github.ref == 'refs/heads/main'
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ${{ env.EMULATOR_CACHE_PATHS }}
