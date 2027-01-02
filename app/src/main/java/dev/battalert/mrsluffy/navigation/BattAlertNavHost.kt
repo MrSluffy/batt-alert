@@ -21,7 +21,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.platform.LocalDensity
 import androidx.lifecycle.viewmodel.navigation3.rememberViewModelStoreNavEntryDecorator
-import androidx.navigation3.runtime.NavKey
 import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
@@ -34,21 +33,6 @@ import dev.battalert.mrsluffy.feature.licenses.AppLicenseScreen
 import dev.battalert.mrsluffy.feature.licenses.LicensesRoute
 import dev.battalert.mrsluffy.feature.pairing.PairingRoute
 import dev.battalert.mrsluffy.feature.settings.SettingsScreen
-import kotlinx.serialization.Serializable
-
-@Serializable data object DashboardKey : NavKey
-
-@Serializable data object SettingsKey : NavKey
-
-@Serializable data object PairingKey : NavKey
-
-@Serializable data object ActivityKey : NavKey
-
-@Serializable data class DeviceDetailKey(val deviceId: String) : NavKey
-
-@Serializable data object LicensesKey : NavKey
-
-@Serializable data object AppLicenseKey : NavKey
 
 @Composable
 fun BattAlertNavHost(deepLinkDeviceId: String?, onConsumeDeepLink: () -> Unit) {

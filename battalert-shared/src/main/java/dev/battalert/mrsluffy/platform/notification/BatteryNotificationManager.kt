@@ -16,18 +16,14 @@
 package dev.battalert.mrsluffy.platform.notification
 
 import android.Manifest
-import android.app.PendingIntent
 import android.content.Context
-import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Build
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
-import androidx.core.net.toUri
 import dagger.hilt.android.qualifiers.ApplicationContext
-import dev.battalert.mrsluffy.MainActivity
-import dev.battalert.mrsluffy.R
+import dev.battalert.mrsluffy.common.R
 import dev.battalert.mrsluffy.domain.model.BatteryEventType
 import dev.battalert.mrsluffy.domain.model.NotificationOutcome
 import javax.inject.Inject
@@ -50,6 +46,7 @@ data class AlertContent(
 class BatteryNotificationManager @Inject constructor(
     @param:ApplicationContext private val context: Context,
     private val channels: NotificationChannelManager,
+    private val intentFactory: NotificationIntentFactory,
 ) {
     private val manager = NotificationManagerCompat.from(context)
 
@@ -83,7 +80,7 @@ class BatteryNotificationManager @Inject constructor(
             .setGroup(GROUP_KEY)
             .setAutoCancel(true)
             .setOnlyAlertOnce(false)
-            .setContentIntent(deviceDetailsIntent(content.sourceDeviceId))
+            .setContentIntent(intentFactory.deviceDetailsIntent(content.sourceDeviceId))
             .build()
 
         return try {
@@ -137,17 +134,6 @@ class BatteryNotificationManager @Inject constructor(
                     context.getString(R.string.notif_stopped_text_unknown, c.sourceName)
                 }
         }
-    }
-
-    private fun deviceDetailsIntent(deviceId: String): PendingIntent {
-        val intent = Intent(Intent.ACTION_VIEW, "$DEEP_LINK_DEVICE$deviceId".toUri(), context, MainActivity::class.java)
-            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
-        return PendingIntent.getActivity(
-            context,
-            deviceId.hashCode(),
-            intent,
-            PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
-        )
     }
 
     companion object {

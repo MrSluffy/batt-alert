@@ -44,7 +44,7 @@ sealed interface LicensesUiState {
 }
 
 /** Short, recognizable label for chips and list badges. */
-fun OssLicense.shortLabel(): String = when (spdxId) {
+fun OssLicense.shortLabel(): String = when (val id = spdxId) {
     "Apache-2.0" -> "Apache 2.0"
 
     "BSD-3-Clause" -> "BSD 3-Clause"
@@ -55,7 +55,7 @@ fun OssLicense.shortLabel(): String = when (spdxId) {
         else -> name
     }
 
-    else -> spdxId
+    else -> id
 }
 
 fun OssLicense.filterKey(): String = spdxId ?: url ?: name

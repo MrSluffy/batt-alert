@@ -16,7 +16,6 @@
 package dev.battalert.mrsluffy.service
 
 import android.app.Notification
-import android.app.PendingIntent
 import android.content.Intent
 import android.content.pm.ServiceInfo
 import android.os.Build
@@ -25,11 +24,11 @@ import androidx.core.app.ServiceCompat
 import androidx.lifecycle.LifecycleService
 import androidx.lifecycle.lifecycleScope
 import dagger.hilt.android.AndroidEntryPoint
-import dev.battalert.mrsluffy.MainActivity
-import dev.battalert.mrsluffy.R
+import dev.battalert.mrsluffy.common.R
 import dev.battalert.mrsluffy.data.charging.ChargingEventRecorder
 import dev.battalert.mrsluffy.platform.battery.BatteryMonitorDataSource
 import dev.battalert.mrsluffy.platform.notification.NotificationChannelManager
+import dev.battalert.mrsluffy.platform.notification.NotificationIntentFactory
 import javax.inject.Inject
 import kotlinx.coroutines.flow.distinctUntilChangedBy
 import kotlinx.coroutines.launch
@@ -54,6 +53,8 @@ class MonitoringService : LifecycleService() {
     @Inject lateinit var recorder: ChargingEventRecorder
 
     @Inject lateinit var channels: NotificationChannelManager
+
+    @Inject lateinit var intentFactory: NotificationIntentFactory
 
     @Inject lateinit var hosts: Set<@JvmSuppressWildcards LocalNetworkHost>
 
@@ -86,25 +87,17 @@ class MonitoringService : LifecycleService() {
         super.onDestroy()
     }
 
-    private fun buildNotification(): Notification {
-        val open = PendingIntent.getActivity(
-            this,
-            0,
-            Intent(this, MainActivity::class.java),
-            PendingIntent.FLAG_IMMUTABLE,
-        )
-        return NotificationCompat.Builder(this, NotificationChannelManager.CHANNEL_SERVICE)
-            .setSmallIcon(R.drawable.ic_stat_battalert)
-            .setContentTitle(getString(R.string.service_title))
-            .setContentText(getString(R.string.service_text))
-            .setOngoing(true)
-            .setSilent(true)
-            .setPriority(NotificationCompat.PRIORITY_MIN)
-            .setCategory(NotificationCompat.CATEGORY_SERVICE)
-            .setForegroundServiceBehavior(NotificationCompat.FOREGROUND_SERVICE_DEFERRED)
-            .setContentIntent(open)
-            .build()
-    }
+    private fun buildNotification(): Notification = NotificationCompat.Builder(this, NotificationChannelManager.CHANNEL_SERVICE)
+        .setSmallIcon(R.drawable.ic_stat_battalert)
+        .setContentTitle(getString(R.string.service_title))
+        .setContentText(getString(R.string.service_text))
+        .setOngoing(true)
+        .setSilent(true)
+        .setPriority(NotificationCompat.PRIORITY_MIN)
+        .setCategory(NotificationCompat.CATEGORY_SERVICE)
+        .setForegroundServiceBehavior(NotificationCompat.FOREGROUND_SERVICE_DEFERRED)
+        .setContentIntent(intentFactory.openAppIntent())
+        .build()
 
     private companion object {
         const val NOTIFICATION_ID = 1

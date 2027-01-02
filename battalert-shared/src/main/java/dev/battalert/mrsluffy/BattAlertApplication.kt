@@ -18,12 +18,10 @@ package dev.battalert.mrsluffy
 import android.app.Application
 import androidx.hilt.work.HiltWorkerFactory
 import androidx.work.Configuration
-import dagger.hilt.android.HiltAndroidApp
 import dev.battalert.mrsluffy.platform.notification.NotificationChannelManager
 import javax.inject.Inject
 
-@HiltAndroidApp
-class BattAlertApplication :
+open class BattAlertApplication :
     Application(),
     Configuration.Provider {
 

@@ -17,7 +17,7 @@ package dev.battalert.mrsluffy.platform.notification
 
 import android.content.Context
 import dagger.hilt.android.qualifiers.ApplicationContext
-import dev.battalert.mrsluffy.R
+import dev.battalert.mrsluffy.common.R
 import dev.battalert.mrsluffy.data.local.db.BattAlertDatabase
 import dev.battalert.mrsluffy.data.local.db.BatteryEventEntity
 import dev.battalert.mrsluffy.data.mapper.defaultSettings

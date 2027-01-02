@@ -66,7 +66,7 @@ fun AppLicenseScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
     val resources = LocalResources.current
     val text by produceState<String?>(null) {
         value = withContext(Dispatchers.IO) {
-            resources.openRawResource(R.raw.license_apache_2_0).bufferedReader().use { it.readText() }
+            resources.openRawResource(dev.battalert.mrsluffy.common.R.raw.license_apache_2_0).bufferedReader().use { it.readText() }
         }
     }
     LargeTitleScaffold(title = stringResource(R.string.app_license_title), onBack = onBack, modifier = modifier) {

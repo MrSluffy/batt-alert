@@ -107,19 +107,6 @@ import dev.battalert.mrsluffy.platform.permission.openAppNotificationSettings
 import dev.battalert.mrsluffy.platform.permission.rememberNotificationPermissionRequest
 import java.time.Instant
 
-data class DashboardActions(
-    val openSettings: () -> Unit = {},
-    val openDevice: (String) -> Unit = {},
-    val openPairing: () -> Unit = {},
-    val openActivity: () -> Unit = {},
-    val setActive: (String) -> Unit = {},
-    val enableService: () -> Unit = {},
-    val requestNotifications: () -> Unit = {},
-    val requestLocalNetwork: () -> Unit = {},
-    val openNotificationSettings: () -> Unit = {},
-    val refresh: () -> Unit = {},
-)
-
 @Composable
 fun DashboardRoute(
     onOpenSettings: () -> Unit,

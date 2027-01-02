@@ -20,7 +20,7 @@ import android.app.NotificationChannelGroup
 import android.app.NotificationManager
 import android.content.Context
 import dagger.hilt.android.qualifiers.ApplicationContext
-import dev.battalert.mrsluffy.R
+import dev.battalert.mrsluffy.common.R
 import javax.inject.Inject
 import javax.inject.Singleton
 
