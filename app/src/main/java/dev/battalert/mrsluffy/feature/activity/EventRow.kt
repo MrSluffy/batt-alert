@@ -62,7 +62,7 @@ fun EventRow(
 
         BatteryEventType.BATTERY_FULLY_CHARGED -> Icons.Filled.BatteryFull to stringResource(R.string.event_full)
     }
-    val name = deviceNames[e.sourceDeviceId] ?: stringResource(R.string.unknown_device)
+    val name = deviceNames[e.sourceDeviceId] ?: stringResource(dev.battalert.mrsluffy.common.R.string.unknown_device)
     Row(
         modifier.fillMaxWidth().padding(vertical = 10.dp),
         horizontalArrangement = Arrangement.spacedBy(14.dp),
@@ -90,7 +90,7 @@ private fun deliverySummary(item: EventHistoryItem, names: Map<String, String>):
     val alertCopies = item.deliveries.filter { it.notifyRequested }
     val displayed = alertCopies.firstOrNull { it.displayed == true }
     if (displayed != null) {
-        val name = names[displayed.destinationDeviceId] ?: stringResource(R.string.unknown_device)
+        val name = names[displayed.destinationDeviceId] ?: stringResource(dev.battalert.mrsluffy.common.R.string.unknown_device)
         return if (displayed.isFallback) {
             stringResource(
                 R.string.delivery_fallback,

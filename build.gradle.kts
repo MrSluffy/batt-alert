@@ -22,6 +22,7 @@ plugins {
     alias(libs.plugins.room) apply false
     alias(libs.plugins.licensee) apply false
     alias(libs.plugins.spotless)
+    alias(libs.plugins.android.library) apply false
 }
 
 // ./gradlew spotlessCheck (verify) / spotlessApply (fix). Base ktlint style lives in .editorconfig.

@@ -1,5 +1,4 @@
 <resources>
-    <string name="app_name">BattAlert</string>
     <string name="dashboard_title">BattAlert</string>
     <string name="settings_title">Settings</string>
     <string name="action_settings">Settings</string>
@@ -198,34 +197,4 @@
     <string name="settings_forget_all">Leave group and forget all phones</string>
     <string name="settings_section_about">How delivery works</string>
     <string name="settings_about_text">Alerts travel directly between your phones over the same Wi-Fi or hotspot. They cannot be delivered when the phones are on different networks, when the router blocks devices from seeing each other, or when Android stops BattAlert. Undelivered alerts are kept and retried when the phones can reach each other again. BattAlert only notifies you; it cannot stop charging.</string>
-
-    <!-- Notification channels -->
-    <string name="channel_group_alerts">Charging alerts</string>
-    <string name="channel_alerts_desc">Charging started and battery threshold alerts from your paired phones.</string>
-    <string name="channel_alerts_sv">Alerts (sound and vibration)</string>
-    <string name="channel_alerts_s">Alerts (sound only)</string>
-    <string name="channel_alerts_v">Alerts (vibration only)</string>
-    <string name="channel_alerts_silent">Alerts (silent)</string>
-    <string name="channel_status">Device status</string>
-    <string name="channel_status_desc">Unplugged and connection status of your paired phones.</string>
-    <string name="channel_general">General updates</string>
-    <string name="channel_general_desc">Pairing results and app information.</string>
-    <string name="channel_service">Background connection</string>
-    <string name="channel_service_desc">Shown while BattAlert keeps a local connection to your other phones. You can hide this channel; monitoring keeps working.</string>
-
-    <!-- Alert notifications. BattAlert never controls charging; wording only suggests unplugging. -->
-    <string name="notif_started_title">Charging Started</string>
-    <string name="notif_started_text">Your %1$s has started charging. Current battery: %2$d%%.</string>
-    <string name="notif_started_text_unknown">Your %1$s has started charging.</string>
-    <string name="notif_full_title">Battery Fully Charged!</string>
-    <string name="notif_threshold_title">Battery at %1$d%%</string>
-    <string name="notif_threshold_text">Your %1$s has reached %2$d%%. You can unplug it now.</string>
-    <string name="notif_stopped_title">Charger disconnected</string>
-    <string name="notif_stopped_text">Your %1$s was unplugged at %2$d%%.</string>
-    <string name="notif_stopped_text_unknown">Your %1$s was unplugged.</string>
-    <string name="unknown_device">Paired phone</string>
-
-    <!-- Foreground service -->
-    <string name="service_title">Watching your phones</string>
-    <string name="service_text">Listening for charging alerts on your local network.</string>
 </resources>

@@ -37,3 +37,5 @@ dependencyResolutionManagement {
 
 rootProject.name = "BattAlert"
 include(":app")
+include(":app-wearos")
+include(":battalert-shared")
