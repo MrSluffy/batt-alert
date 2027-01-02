@@ -57,6 +57,7 @@ import dev.battalert.mrsluffy.platform.device.DeviceInfoProvider
 import dev.battalert.mrsluffy.platform.notification.BatteryNotificationManager
 import dev.battalert.mrsluffy.platform.notification.ChargingEventNotifier
 import dev.battalert.mrsluffy.platform.notification.NotificationChannelManager
+import dev.battalert.mrsluffy.platform.notification.NotificationIntentFactory
 import dev.battalert.mrsluffy.platform.security.IdentityKeyManager
 import java.io.File
 import java.time.Clock
@@ -102,7 +103,22 @@ class ChargingFlowTest {
         deviceRepo = DefaultDeviceRepository(db, prefs, DeviceInfoProvider(context), IdentityKeyManager(), hlc, outbox, sync, clock)
         groupRepo = DefaultGroupRepository(db, deviceRepo, hlc, outbox, sync)
         val channels = NotificationChannelManager(context).also { it.ensureChannels() }
-        val notifier = ChargingEventNotifier(context, db, BatteryNotificationManager(context, channels))
+        val intentFactory = object : NotificationIntentFactory {
+            override fun deviceDetailsIntent(deviceId: String) = android.app.PendingIntent.getActivity(
+                context,
+                0,
+                android.content.Intent(),
+                android.app.PendingIntent.FLAG_IMMUTABLE,
+            )
+
+            override fun openAppIntent() = android.app.PendingIntent.getActivity(
+                context,
+                0,
+                android.content.Intent(),
+                android.app.PendingIntent.FLAG_IMMUTABLE,
+            )
+        }
+        val notifier = ChargingEventNotifier(context, db, BatteryNotificationManager(context, channels, intentFactory))
         val statusFactory = StatusBodyFactory(db, LocalEndpointState())
         recorder = ChargingEventRecorder(db, deviceRepo, groupRepo, outbox, statusFactory, notifier, sync, clock)
         handler = PeerMessageHandler(

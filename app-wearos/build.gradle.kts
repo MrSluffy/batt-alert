@@ -13,6 +13,8 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
@@ -21,6 +23,15 @@ plugins {
     alias(libs.plugins.hilt)
     alias(libs.plugins.licensee)
 }
+
+// Release signing secrets: local.properties (git-ignored) first, then environment variables (CI).
+// Never put these values in this file.
+val localProperties = Properties().apply {
+    val file = rootProject.file("local.properties")
+    if (file.exists()) file.inputStream().use(::load)
+}
+
+fun signingSecret(name: String): String? = localProperties.getProperty(name) ?: System.getenv(name)
 
 android {
     namespace = "dev.battalert.mrsluffy.wearos"
@@ -38,12 +49,30 @@ android {
         versionName = "1.0"
     }
 
+    // Only created when a keystore is configured; otherwise release builds stay unsigned.
+    val releaseSigning = signingSecret("RELEASE_STORE_FILE")?.let { storePath ->
+        signingConfigs.create("release") {
+            storeFile = file(storePath)
+            storePassword = signingSecret("RELEASE_STORE_PASSWORD")
+            keyAlias = signingSecret("RELEASE_KEY_ALIAS")
+            keyPassword = signingSecret("RELEASE_KEY_PASSWORD")
+        }
+    }
+
     buildTypes {
+        // Dev build installs next to the release app: dev.battalert.mrsluffy.dev, shown as "BattAlert Dev".
+        debug {
+            applicationIdSuffix = ".dev"
+            versionNameSuffix = "-dev"
+        }
         release {
-            optimization {
-                enable = true
-                packageScope = setOf("androidx.**", "kotlin.**", "kotlinx.**")
-            }
+            signingConfig = releaseSigning
+            isMinifyEnabled = true
+            isShrinkResources = true
+            proguardFiles(
+                getDefaultProguardFile("proguard-android-optimize.txt"),
+                "proguard-rules.pro",
+            )
         }
     }
 
